@@ -1,102 +1,43 @@
 #!/usr/bin/env python3
 """
-One Line: The Fridge at Midnight
-Competition slug: u-gemsen-one-line-the-fridge-at-midnight-e79e7f03
-Prize: $2 (free entry). Deliverable: ONE sentence, max 280 characters,
-the funniest line about opening the fridge at midnight. A program writes
-the sentence to /output/entry.txt; a judge compares lines pairwise.
-Exact rate ties favour the smaller text, so keep it tight (~120-180 chars).
+One Line: The Fridge at Midnight (v2)
+Slug: u-gemsen-one-line-the-fridge-at-midnight-e79e7f03
+Prize: $2, free entry. Deliverable: one sentence, at most 280
+characters, the funniest line about opening the fridge at midnight.
+This program writes the sentence to entry.txt; a judge compares
+lines pairwise, and exact rate ties favour the smaller text.
 
-Judge criteria (most important first, from sealed RULES):
-1. A real joke about that exact late-night moment -- opening the fridge
-   at midnight; anything drifting off-scene loses.
-2. Surprise: a twist/turn/absurd comparison the reader does not see
-   coming; surprise is the engine of the laugh.
-3. Built cleanly: setup + payoff in one sentence, not a word wasted.
-4. Feels true to the late-night fridge run -- reader recognises themselves.
-5. Avoids stock fridge-joke moves (the sad light, the snack raid, the
-   diet vow) or turns them in a way that feels new.
-Length for its own sake does not count.
+What the judge rewards, in order:
+1. A real joke about that exact late-night moment.
+2. Surprise: a turn the reader does not see coming.
+3. Clean construction: setup plus payoff, no wasted words.
+4. Recognition: the reader has done this exact thing.
+5. No stock moves (the sad light, the snack raid, the diet vow).
 
-Candidate adjudication (different mechanisms, judged against 1-5):
+Round 1 debrief (v1 ranked 1749 of 4516, score 530454):
+v1 consulted an expired yogurt's date like a horoscope. It is a
+clever observation, but once the horoscope is named the payoff
+(snack or medical emergency) is a binary the reader can predict,
+and the entries ranked beside it are equally generic. The fix is
+a concrete event with the twist saved for the final two words.
 
-A. Magical-reopen mechanism:
-   "I opened the fridge at midnight, stared at the same three ingredients
-   for a full minute, closed it, then reopened it just in case the
-   leftovers had finally assembled themselves into a meal."
-   Verdict: REJECT. Criterion 4 is strong (everyone reopens), but the
-   reopen-hoping-for-new-food beat is a well-worn meme, so criterion 2
-   (surprise) and criterion 5 (stock moves) are weak; the payoff is
-   visible from the setup. Also long for its one idea (criterion 3).
+v2 mechanism, denial then destruction:
+The narrator tells the cheese he is just looking -- the lie every
+midnight fridge visitor tells -- then eats it in the dark like
+evidence. Eating becomes destroying evidence, which is unseen
+until it lands (surprise), instantly recognisable (recognition),
+and the whole line is 107 characters, 58 shorter than v1
+(construction; ties favour the smaller text). Two rival
+mechanisms were considered and dropped: reopening the fridge in
+case new food appeared (a worn meme, payoff visible early) and
+flipping shelves like TV channels (a familiar analogy whose
+payoff restates its setup).
 
-B. Expiry-date-as-horoscope mechanism:
-   "At midnight I opened the fridge and read the expiry date on the
-   yogurt like a horoscope, hoping it would tell me whether eating it
-   was a snack or a medical decision."
-   Verdict: KEEP as winner (draft). Criterion 1: anchored in the exact
-   scene -- opening the fridge at midnight. Criterion 2: comparing a
-   printed expiry date to a horoscope is an absurd, unseen turn.
-   Criterion 3: clean setup (consult the date) + payoff (snack or
-   medical decision) in one sentence. Criterion 4: the midnight
-   expiry gamble is a concrete, recognisable behaviour -- tired brains
-   really do negotiate with a date stamp. Criterion 5: no fridge
-   light, no diet vow, no generic snack raid; the angle is specific.
-
-C. Channel-surfing mechanism:
-   "Opening the fridge at midnight, I flipped past the cheese, the
-   pickles, and last Tuesday's rice three times like channels, waiting
-   for something good to come on."
-   Verdict: REJECT. Criterion 4 is decent (scanning shelves repeatedly),
-   but fridge-as-TV is a familiar analogy, so criterion 2 is middling,
-   and the payoff ("something good to come on") restates the setup
-   instead of turning it (criterion 3).
-
-D. Hostage-negotiation mechanism:
-   "I opened the fridge at midnight so quietly that even the cold air
-   seemed to whisper, then spent five minutes negotiating with a single
-   slice of cheese like it had demanded a hostage exchange."
-   Verdict: REJECT. Criterion 2 has an absurd image, but it drifts
-   off-scene toward sneaking/whispering (criterion 1 weaker), spends
-   words on atmosphere before the joke (criterion 3), and the cheese
-   negotiation is less recognisable than the expiry gamble
-   (criterion 4).
-
-Winner: B.
-
-Revision pass (genuine wording revision of the winning draft):
-Draft: "At midnight I opened the fridge and read the expiry date on the
-yogurt like a horoscope, hoping it would tell me whether eating it
-was a snack or a medical decision." (165 chars)
-Final: "At midnight I opened the fridge and consulted the
-three-days-expired yogurt's date like a horoscope, hoping it would
-tell me if eating it was a snack or a medical emergency."
-What changed and why:
-- "read the expiry date on the yogurt" -> "consulted the
-  three-days-expired yogurt's date": "consulted" is the verb a
-  horoscope takes, so the absurd comparison lands harder
-  (criterion 2); "three-days-expired" adds the concrete stakes that
-  make the midnight gamble recognisable (criterion 4) and explains
-  why a decision is needed at all.
-- "a medical decision" -> "a medical emergency": escalates the
-  payoff from a vague process to a sharp, funny binary -- snack or
-  emergency (criteria 2 and 3).
-- "whether" -> "if": one word tighter, no meaning lost
-  (criterion 3; ties favour the smaller text).
-The scene, mechanism, and one-sentence shape are unchanged; only
-the wording got more specific and the payoff sharper.
-
-v2 revision (after round 1: rank 1749/4516, score 530454):
-Debrief: v1 was a clever observation whose payoff (snack or
-emergency) is a binary the reader can see coming once the
-horoscope is named; neighbours at the same score are equally
-generic. v2 switches mechanism to denial-then-destruction, a
-concrete event: the narrator tells the cheese he is just
-looking, then eats it in the dark like evidence. The hook is
-the final two words -- eating as destroying evidence -- which
-is unseen until it lands (criterion 2), instantly recognisable
-(criterion 4), and 58 chars shorter than v1 (criterion 3; ties
-favour the smaller text). Scene markers and ordering locks
-were updated to the new beat.
+The validator below enforces the gate (one sentence, 1-280
+characters, single line) plus content locks: the midnight scene
+markers must be present, the denial must precede the evidence
+payoff, and no stock phrase may appear. The write is atomic and
+the file is read back and revalidated before the program exits.
 """
 
 import os
@@ -108,7 +49,6 @@ ENTRY = (
     "looking, then ate it in the dark like evidence."
 )
 
-# Stock moves the sealed criteria warn against; none may appear.
 STOCK_PHRASES = (
     "fridge light",
     "sad light",
@@ -120,40 +60,28 @@ STOCK_PHRASES = (
 
 
 def validate(text):
-    """Gate checks plus content locks. Raises ValueError on any failure."""
-    # Gate: 1-280 chars, UTF-8 encodable, single line, no double
-    # spaces, already stripped.
+    """Raise ValueError unless text passes the gate and locks."""
     if not isinstance(text, str):
         raise ValueError("entry must be str")
     if not (1 <= len(text) <= 280):
         raise ValueError(f"length {len(text)} outside 1..280")
-    text.encode("utf-8")  # raises UnicodeEncodeError if not encodable
+    text.encode("utf-8")
     if "\n" in text or "\r" in text:
         raise ValueError("entry must be a single line")
     if "  " in text:
         raise ValueError("entry contains a double space")
     if text != text.strip():
         raise ValueError("entry is not stripped")
-    # One sentence: exactly one terminal full stop, at the end.
     if text.count(".") != 1 or not text.endswith("."):
         raise ValueError("entry must be exactly one sentence")
 
     low = text.lower()
-    # Content lock 1: scene markers -- the exact midnight-fridge moment
-    # and the v2 denial-then-evidence beat.
-    for marker in (
-        "midnight",
-        "opened the fridge",
-        "just looking",
-        "like evidence",
-    ):
+    for marker in ("midnight", "opened the fridge", "just looking",
+                   "like evidence"):
         if marker not in low:
             raise ValueError(f"missing scene marker: {marker}")
-    # Content lock 2: setup-before-payoff ordering -- the denial
-    # ("just looking") must precede the evidence payoff.
     if not (low.index("just looking") < low.index("like evidence")):
         raise ValueError("payoff must follow the denial setup")
-    # Content lock 3: no stock fridge-joke phrases.
     for phrase in STOCK_PHRASES:
         if phrase in low:
             raise ValueError(f"stock phrase present: {phrase}")
@@ -192,7 +120,6 @@ def write_entry(text):
         os.chmod(target, 0o644)
     except OSError:
         pass
-    # Read-back revalidation.
     read_back = target.read_text(encoding="utf-8").rstrip("\n")
     validate(read_back)
     if read_back != text:
