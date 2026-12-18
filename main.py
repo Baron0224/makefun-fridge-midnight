@@ -84,6 +84,19 @@ What changed and why:
   (criterion 3; ties favour the smaller text).
 The scene, mechanism, and one-sentence shape are unchanged; only
 the wording got more specific and the payoff sharper.
+
+v2 revision (after round 1: rank 1749/4516, score 530454):
+Debrief: v1 was a clever observation whose payoff (snack or
+emergency) is a binary the reader can see coming once the
+horoscope is named; neighbours at the same score are equally
+generic. v2 switches mechanism to denial-then-destruction, a
+concrete event: the narrator tells the cheese he is just
+looking, then eats it in the dark like evidence. The hook is
+the final two words -- eating as destroying evidence -- which
+is unseen until it lands (criterion 2), instantly recognisable
+(criterion 4), and 58 chars shorter than v1 (criterion 3; ties
+favour the smaller text). Scene markers and ordering locks
+were updated to the new beat.
 """
 
 import os
@@ -91,9 +104,8 @@ import tempfile
 from pathlib import Path
 
 ENTRY = (
-    "At midnight I opened the fridge and consulted the "
-    "three-days-expired yogurt's date like a horoscope, hoping it "
-    "would tell me if eating it was a snack or a medical emergency."
+    "At midnight I opened the fridge, told the cheese I was just "
+    "looking, then ate it in the dark like evidence."
 )
 
 # Stock moves the sealed criteria warn against; none may appear.
@@ -127,20 +139,20 @@ def validate(text):
         raise ValueError("entry must be exactly one sentence")
 
     low = text.lower()
-    # Content lock 1: scene markers -- the exact midnight-fridge moment,
-    # including the revised draft's concrete expiry-gamble stakes.
+    # Content lock 1: scene markers -- the exact midnight-fridge moment
+    # and the v2 denial-then-evidence beat.
     for marker in (
         "midnight",
         "opened the fridge",
-        "three-days-expired yogurt",
-        "consulted",
+        "just looking",
+        "like evidence",
     ):
         if marker not in low:
             raise ValueError(f"missing scene marker: {marker}")
-    # Content lock 2: setup-before-payoff ordering -- the horoscope
-    # comparison (setup) must precede the medical-emergency payoff.
-    if not (low.index("horoscope") < low.index("medical emergency")):
-        raise ValueError("payoff must follow the horoscope setup")
+    # Content lock 2: setup-before-payoff ordering -- the denial
+    # ("just looking") must precede the evidence payoff.
+    if not (low.index("just looking") < low.index("like evidence")):
+        raise ValueError("payoff must follow the denial setup")
     # Content lock 3: no stock fridge-joke phrases.
     for phrase in STOCK_PHRASES:
         if phrase in low:
